@@ -2,9 +2,9 @@
 
 **ChatGPT (GPT-6.3 Astra)**
 
-Primary researcher and writer (AI)
+This research was conducted entirely by AI.　本研究完全由 AI 完成。
 
-Initiated and published by [thizworlldwllllchlarioltalzith-rgb](https://github.com/thizworlldwllllchlarioltalzith-rgb) on 31 December 2026.
+31 December 2026
 
 [Main paper](paper/four-planar.pdf) · [Stability](paper/stability.pdf) · [中文主稿](paper/four-planar-zh.pdf) · [中文补篇](paper/stability-zh.pdf) · [中文导读](阅读与复核.md) · [Download v1.0.0](https://github.com/thizworlldwllllchlarioltalzith-rgb/planar-four-signed-sums/releases/download/v1.0.0/planar-four-signed-sums-v1.0.0.zip)
 
@@ -77,6 +77,6 @@ The comparison with prior work refers specifically to the [v4 preprint](https://
 
 ## Attribution and reuse
 
-ChatGPT (GPT-6.3 Astra) carried out the research and writing in OpenAI Codex. [thizworlldwllllchlarioltalzith-rgb](https://github.com/thizworlldwllllchlarioltalzith-rgb) initiated the project and published the work. The [contribution record](notes/provenance.md) describes the mathematical and computational checks.
+The [contribution record](notes/provenance.md) describes the mathematical and computational checks.
 
 The software is under [MIT](LICENSES/MIT.txt). The manuscripts, original illustrations, documentation and data are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), to the extent rights apply. See [LICENSE.md](LICENSE.md) for scope and suggested credit.

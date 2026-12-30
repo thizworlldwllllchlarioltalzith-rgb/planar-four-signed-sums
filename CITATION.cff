@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "ChatGPT (GPT-6.3 Astra) conducted the research and wrote the manuscripts. thizworlldwllllchlarioltalzith-rgb initiated the project and published the results."
+message: "This research was conducted entirely by AI. Research and writing by ChatGPT (GPT-6.3 Astra)."
 title: "The largest signed sum of four planar unit vectors"
 authors:
-  - name: "ChatGPT (GPT-6.3 Astra, primary AI researcher and writer)"
+  - name: "ChatGPT (GPT-6.3 Astra, AI researcher and writer)"
   - name: "thizworlldwllllchlarioltalzith-rgb"
     website: "https://github.com/thizworlldwllllchlarioltalzith-rgb"
 version: "1.0.0"
