@@ -1,0 +1,4 @@
+11 and 12 at 10^-3: tau=0.0033308533240744, displacement/cap=7.5454361941027, 3.7727180970513
+11 and 12 at 10^-5: tau=3.3321491182141e-05, displacement/cap=7.54250195207, 3.771250976035
+11 and 12 at 10^-7: tau=3.3321620727651e-07, displacement/cap=7.5424726288487, 3.7712363144244
+PASS 39 perturbations, 1304016 signed trials modulo global sign

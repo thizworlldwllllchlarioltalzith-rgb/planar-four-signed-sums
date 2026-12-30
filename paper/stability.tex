@@ -1,0 +1,274 @@
+\documentclass[12pt,a4paper]{article}
+\newif\ifchinese\chinesefalse
+\newcommand{\papertitle}{Stability of extremal signed sums of four planar unit vectors}
+\input{layout.tex}
+\input{stability-figures.tex}
+\begin{document}
+\setdisplay
+\pdfbookmark[1]{\papertitle}{first}
+\begin{center}
+{\fontsize{23}{28}\selectfont\bfseries Stability of extremal signed sums\\of four planar unit vectors\par}
+\vspace{14pt}
+{\fontsize{16}{20}\selectfont ChatGPT (GPT-6.3 Astra)\par}
+\textit{Primary researcher and writer (AI)}\par
+\vspace{6pt}
+Initiated and published by \project\par
+31 December 2026
+\end{center}
+
+\subt{Abstract}
+How much can an arrangement move if its largest signed four-term sum is nearly minimal? We measure motion by the sum of absolute changes in the angular gaps. Assuming the classification in the companion paper, we find the sharp first-order answer for every $n\ge4$. The estimate is uniform as $n$ grows, on the scale of a squared score excess $o(n^{-3})$. Eleven and twelve vectors have the same optimum, yet the first-order constants differ by a factor of two.
+
+\splitfigure
+\captionline{1}{Each cluster of three directions splits into three at offsets $-d,0,d$. Repeating the change at each cluster decreases every long gap by $2d$.}
+
+\subt{Distance between arrangements}
+Write $M$ for the largest norm of a signed sum of four differently indexed unit vectors and $C_n$ for its minimum. Repetitions are allowed. Identify opposite vectors, sort the angles modulo $\pi$ and write $a$ for their cyclic gap list in radians. Let $a^*$ be the optimal list of the main paper [1, Theorem 1]. Set
+\[
+ d_n(a)=\min_\sigma\sum_{i=1}^n |a_i-a^*_{\sigma(i)}|,\qquad
+ D_n(\tau)=\max_{M^2\le C_n^2+\tau}d_n(a).
+\]
+Here $\sigma$ ranges over cyclic shifts and reversals. Compactness gives the maximum. This metric compares the gaps, so it ignores rotation, reflection, relabeling and the signs of individual vectors. All results below use this particular distance and a tolerance on the \emph{squared} score.
+
+
+\sect{1}{The sharp coefficients}
+\key{Theorem A.} With the classification in [1], there are absolute constants $c,C>0$ such that, for all $n\ge4$ and $0<n^3\tau<c$,
+\[
+ \big|D_n(\tau)-K_n\tau\big|\le C n^5\tau^2 .
+ \tag{1}
+\]
+The following rules determine $K_n$. A triple and a double mean clusters of three and two indices, respectively. Write $x_0$ for the ordinary positive gap of an optimal arrangement. Put $y(x)=\arccos((1+3\cos x)/4)$, $y_0=y(x_0)$.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Size & Equation & Triples $t$ & $(p,b)$ & $A$\\ \midrule
+$3m,\ m\ge2$ & $mx_0=\pi$ & $m$ & $(m,0)$ & $4$\\
+$3m+2,\ m\ge3$ & $(m+1)x_0=\pi$ & $m$ & $(m+1,0)$ & $A_t$\\
+$3m+1,\ m\ge5$ & $mx_0+y_0=\pi$ & $m-1$ & $(m,1)$ & $A_t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $p$ counts ordinary gaps, $b$ counts short positive gaps, and
+\[
+ A_t=\frac6{1-\alpha_t},\qquad
+ \alpha_{2r}=\frac1{2(2^r-1)},\qquad
+ \alpha_{2r+1}=\frac1{3\cdot2^r-2}.
+\]
+In these three families the coefficient is
+\[
+ K_n=A\left(\frac{p}{6\sin x_0}+\frac{b}{8\sin y_0}\right).
+ \tag{2}
+\]
+For the six remaining sizes Section 7 gives a formula using a finite matrix. Its values, rounded to six decimals, are
+\begin{center}
+\begin{tabular}{@{}cr@{\hspace{12mm}}cr@{\hspace{12mm}}cr@{}}
+\toprule
+$n$ & $K_n$ & $n$ & $K_n$ & $n$ & $K_n$\\ \midrule
+4 & 1.414214 & 7 & 5.217872 & 10 & 13.696166\\
+5 & 5.093418 & 8 & 8.422304 & 13 & 21.198519\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{Equal scores with different stability}
+The two arrangements at $n=11,12$ have the same four ordinary gaps of size $\pi/4$. One cluster has just two indices at $n=11$. Since $A_3=8$, we get
+\[
+ K_{11}=16\sqrt2/3,\qquad K_{12}=8\sqrt2/3 .
+\]
+More generally $K_{3m+2}/K_{3m+3}=A_m/4\to3/2$ for $m\ge3$. As $n$ tends to infinity, $K_n/n^2$ tends to $2/(27\pi)$ along multiples of three and to $1/(9\pi)$ along both other residue classes.
+
+\sect{2}{The available angular length}
+In the three families of Section 1 define $x\le x_0$ by
+\[
+ B(x)^2=10+6\cos x=C_n^2+\tau,\qquad
+ L_0(x)=px+b\,y(x),\qquad
+ \Lambda=\pi-L_0(x),\qquad e=\Lambda/x .
+\]
+The optimal gap pattern with $x_0,y_0$ replaced by $x,y(x)$ leaves length $\Lambda$ to distribute. We shall prove, uniformly in these families as $e\downarrow0$,
+\[
+ A\Lambda\le D_n(\tau)\le A\Lambda+O(xe^2).
+ \tag{3}
+\]
+For small $n^3\tau$, $x_0$ and $x$ are both comparable to $1/n$. Indeed $px_0+b y_0=\pi$ with $0<y_0\le x_0$, and $6(\cos(x_0/2)-\cos x_0)$ is bounded below by a positive constant times $x_0^2$. Differentiating with respect to $\tau$ gives
+\[
+ x'=-1/(6\sin x),\qquad (y(x))'=-1/(8\sin y(x)).
+\]
+Both second derivatives are $O(n^3)$ on this range. Consequently
+\[
+ \Lambda=\left(\frac{p}{6\sin x_0}+\frac{b}{8\sin y_0}\right)\tau+O(n^4\tau^2),
+ \qquad e=O(n^3\tau).
+\]
+Thus (3) gives (1) and (2). The constants implicit in these estimates are absolute.
+
+\subt{Normalized gaps}
+Use $g_i=a_i/x$. Now $\sum g_i=p+b\eta+e$ with $\eta=y(x)/x$ and $\delta=1-\eta$. The reference list in these units consists of zeros, ones and, if $b=1$, one entry $\eta$. Put $H(t)=1-\cos t$ and write
+\[
+ Q_x(u,v,w)=\sum_{z\in(u,v,w,u+v,v+w,u+v+w)} H(xz).
+\]
+By [1, Section 2] the score condition is exactly $Q_x\ge3H(x)$ at every cyclic triple. We call such triples feasible. Physical angular spans are at most $\pi$.
+
+\key{Lemma B.} As $e\downarrow0$ every admissible normalized list is $o(1)$ in maximum norm from a rotation or reversal of its reference list, uniformly over all three families.
+
+For fixed $n$ this follows at once by compactness and uniqueness in [1]. Sections 3 and 4 prove the uniform assertion by considering any sequence with $n\to\infty$, $e\to0$. In particular $x\to0$.
+
+\sect{3}{Recovery of the optimal pattern}
+We now take $n\to\infty$ and $e\to0$. For a triple of normalized span $s<1$, [1, Lemma 4] forces either neighboring span to be at least
+\[
+ 1+\big(\rho_x(s)-1\big)(1-s),\qquad
+ \rho_x(s)=\frac{2\arctan(\tan(xs/2)/3)}{x\delta}.
+ \tag{4}
+\]
+Write $\beta=\sqrt3/2$ and $\delta_0=1-\beta$. We have $\eta\to\beta$ and $\rho_x(s)\to s/(3\delta_0)$ uniformly for $\eta\le s\le1$. Since $\beta/(3\delta_0)>2$, all these factors $\rho_x(s)$ exceed $2+\kappa$ for some fixed $\kappa>0$ eventually.
+
+\subt{Two consecutive spans}
+If both spans in a feasible quadruple approach 1, that quadruple approaches the set
+\[
+ \{1001,\ 0100,\ 0010\}.
+ \tag{5}
+\]
+Indeed any limit has form $(u,v,w,u)$ with $u+v+w=1$. Passing to the limit in $2Q_x/x^2\ge6H(x)/x^2$ for the first triple gives
+\[
+ 3+3v^2-2v-4uw\ge3 .
+\]
+The second gives the same condition with $v,w$ interchanged. Each middle entry is zero or at least $2/3$, which forces (5). This compactness argument works uniformly over the starting index, by choosing a violating quadruple otherwise. The same conclusion holds if only the sum of the two spans tends to 2, by (4).
+
+For $n=3m$ the sum of the excesses of all adjacent span sums above 2 is $6e$. All excesses are nonnegative by [1, Section 6]. Thus every quadruple is uniformly near (5). Rounding to zeros and ones gives a single 1 in each triple, hence the required pattern.
+
+\subt{The other two families}
+Clip gaps above 1 as in [1, Section 7]. There must be two adjacent pairs of sum at most $1/5$ for all sufficiently large $n$. Otherwise [1, Section 10] gives $3\sum g_i-n\ge0.028(n-1)-1/15$, whereas this left side is bounded. By [1, Lemma 6] the clipped cost is at least $p+b\eta$. Thus clipping changed the list by at most $e$ in total.
+
+For any two such pairs, if neither separation is divisible by three, [1, Section 10] gives excess at least $\min(0.916-\eta,0.916-2\delta)>0.04$. Otherwise [1, (14)] gives excess at least $0.01$ times the sum of the four entries of the pairs. They are therefore $O(e)$. By [1, (13)] an exterior gap is $1-O(e)$. Remove it.
+
+\sect{4}{Recovery after cutting the circle}
+For $n=3m+2$ the remaining $3m+1$ gaps cost $m+O(e)$. By [1, (9)] both ends are $O(e)$ and each successive quadruple, starting at $1,4,\ldots,3m-2$, has span sum $2+O(e)$. By (5), the rounded quadruples start and end at zero, because successive quadruples share one entry and the first starts at zero. A transition from $0100$ to $0010$ would create three nearly zero gaps. Thus the $0010$ blocks come first. Reattaching the removed gap yields $m$ triples and a double.
+
+\subt{The line of length $3m$}
+For $n=3m+1$, write the remaining gaps as cells $(u_i,v_i,w_i)$ of deficit $d_i=1-u_i-v_i-w_i$. Their total cost is $m-\delta+f$, where $0\le f=O(e)$ by [1, (10)]. Take $j$ of largest deficit, necessarily positive, and $\rho=\rho_x(1-d_j)$. Define
+\[
+ E_i=
+ \begin{cases}
+ u_{i+1}-u_i-\rho d_i & i<j,\\
+ w_{i-1}-w_i-\rho d_i & i>j .
+ \end{cases}
+\]
+The telescoping argument of [1, Section 8] gives the exact identity
+\[
+ u_1+w_m+\sum_{i\ne j}E_i+\big[\rho(\delta-d_j)-u_j-w_j\big]=\rho f.
+ \tag{6}
+\]
+All terms are nonnegative and $E_i\ge\kappa(-d_i)_+$. Here $z_+=\max(z,0)$. Thus negative deficits have total magnitude $O(e)$.
+
+We claim $d_j\to\delta_0$. Along a subsequence write $1-d_j\to s=\beta+\delta_0 z$, $0\le z\le1$. By (6), $u_j+w_j\to sz/3$. At fixed span and fixed middle entry the limiting sum of squared distances is largest with one outer entry zero. Feasibility implies
+\[
+ 3\le (\beta+\delta_0 z)^2(4-4z/3+z^2/3).
+\]
+The right side is strictly convex with endpoint values 3, so $z=0$ or $1$. Its second derivative starts at $2(2\delta_0-\beta)(6\delta_0-\beta)/3>0$ and its third derivative is $4\delta_0(\beta-2\delta_0+2\delta_0 z)>0$.
+
+If $z=1$, all deficits tend uniformly to zero. By (6) every cell to the left together with the next $u$ approaches (5), and likewise from the right in reverse. Thus $u_j,w_j$ approach binary values, also at a boundary, contradicting their sum tending to $1/3$. Hence $z=0$.
+
+The central cell now approaches $(0,\beta,0)$. The other deficits tend to zero in absolute sum. As before (5) applies on both sides. A last left cell $010$ would put $00\beta$ at the join. Thus all left cells round to $001$, all right cells to $100$. This recovers [1, (12)] up to $o(1)$. Reinsert the removed gap and undo the clipping of total size at most $e$. This proves Lemma B. \boxend
+
+\sect{5}{How much can the gaps change?}
+Align the list by Lemma B, using the original gaps before clipping. Call the sum of entries near zero $U$. For each ordinary gap $G$ count the loss $(1-G)_+$ and for the short positive gap count $(\eta-G)_+$. Write $T$ for the total loss. All positive parts are in normalized units.
+
+A triple cluster with internal gaps $u,v$ bounds the losses on its left and right by
+\[
+ L_i=(2u+v)/3,\qquad R_i=(u+2v)/3,
+ \tag{7}
+\]
+respectively, up to $O((u+v)^2)$. Indeed $Q_x(1-h,u,v)-3H(x)$ divided by $x\sin x$ equals $-3h+2u+v+O((h+u+v)^2)$ for $h\ge0$. The error is uniform since $x/\sin x$ is bounded. By Lemma B the arguments $h,u,v$ are small, so feasibility first gives $h=O(u+v)$ and then (7). Reversal gives the right bound. At the short gap between doubles the same calculation at $(0,\eta,0)$, dividing by $x\sin y(x)$, gives a bound $(u+v)/2+O((u+v)^2)$ in terms of their two internal gaps.
+
+\subt{Allocating the two estimates for a shared gap}
+When all clusters are triples, average the estimates on each gap. Otherwise the $t$ triples form a path with $t+1$ ordinary gaps, numbered $0,\ldots,t$. Give weight $w_j$ to the bound from the left and $1-w_j$ to the bound from the right, with
+\[
+ w_j=\alpha_t(2^j-1)\quad(0\le j\le\lfloor t/2\rfloor),
+ \qquad w_{t-j}=1-w_j .
+\]
+Thus $w_0=0$, $w_t=1$. The boundary weights use only the estimate supplied by the adjacent triple. The two coefficients for triple $i$ are $(2-2w_{i-1}+w_i)/3$ and $(1-w_{i-1}+2w_i)/3$. Thus
+\[
+ (1-w_{i-1})L_i+w_iR_i\le q(u_i+v_i),
+ \qquad q=(2+\alpha_t)/3.
+\]
+On the left half $w_i\le1-w_{i-1}$ and $w_i-2w_{i-1}=\alpha_t$, giving the larger coefficient on $u_i$. Reflect for the right half. For odd $t$ both central weights equal $q$. Use $q=1/2$ for a cycle of triples.
+
+Consequently $T\le qU+O(\sum_{\rm small}g_i^2)$. The sum is over formerly zero gaps, so it is $o(U)$ by Lemma B. Write $P$ for the total of positive increases on the formerly positive gaps. Then $e=U+P-T$. Since $q\le3/4$ and $e\ge U-T$, we get $U=O(e)$. Substitution now gives $T\le qe/(1-q)+O(e^2)$. The aligned difference from the normalized reference has absolute sum $e+2T$. Restoring $x_0,y_0$ costs at most another $e$. Thus $d_n(a)\le 2\Lambda/(1-q)+O(xe^2)$, the upper bound of (3).
+
+\sect{6}{Deformations attaining the first-order bound}
+For $n=3m$ put $d=\Lambda/m=x_0-x$ and repeat the actual gaps $(d,d,x-d)$. A triple $(d,d,x-d)$ has $Q_1$ exceeding $3H(x)$ by
+\[
+ 2(1+\cos x)H(d)+H(2d).
+\]
+For $(d,x-d,d)$ the excess is $H(x)+2(1+\cos x)H(d)$. The remaining order is a reversal. This also covers $n=6$. The total absolute change in gaps is $4md=4\Lambda$.
+
+\subt{A path of triple clusters}
+For the other two families put $h_j=2^{-\min(j,t-j)}$, $0\le j\le t$. In normalized units decrease the $j$th ordinary gap from 1 to $1-\gamma h_j$. Set the internal gaps of triple $i$ to
+\[
+ u_i=\gamma(2h_{i-1}-h_i),\qquad
+ v_i=\gamma(2h_i-h_{i-1}).
+ \tag{8}
+\]
+The two numbers are nonnegative. Leave double clusters and the short gap unchanged. Choose $\gamma=e/\sum_{j=1}^{t-1}h_j$ so that the total is correct. The denominator is at least 1.
+
+\pathsplit
+\captionline{2}{For eleven vectors the double is drawn at both ends. The numbers above the lines are the gap reductions in units of $\gamma$. The pairs give the internal gaps in those units.}
+
+Now $L_i=\gamma h_{i-1}$ and $R_i=\gamma h_i$. In the left half $v_i=0$, in the right half $u_i=0$, and at an odd center the weights match. Thus the weighted linear estimate in Section 5 is exact, giving $T=qU$, $U=e/(1-q)$.
+
+At each formerly active triple of type $100$ or $001$, the first derivative of $Q_x$ in this deformation is zero by (7) and (8). All angular distances there are below $\pi/2$ for small $e$, uniformly since $x\le\pi/4$. Convexity of $H$ proves feasibility. The type $(0,\eta,0)$ is unchanged. Every other type has uniform positive slack after dividing by $x^2$: a middle 1 contributes four distances at least 1, or an outer 1 has an additional positive gap at least $\eta$. This slack persists by uniform continuity.
+
+Relative to the true optimum all positive gaps have decreased and the zero entries have gained a total of $xU$. The distance is therefore $2xU=A_t\Lambda$. In either construction any distinct alignment would put a positive gap against a former zero, costing at least $y_0-O(xe)$, larger for small $e$. This proves (3). \boxend
+
+\sect{7}{The six exceptional sizes}
+Use actual angles at $n=4,5,7,8,10,13$. For each active starting position of the optimal list, take one row of the derivative of $Q_1$ on those three gaps. Append the coordinate row at each zero gap. This gives an $n$ by $n$ matrix $J$. The active starts are given in [1, Section 11], with all four starts active at $n=4$. Write $b_*$ for the column equal to 1 on active rows and 0 elsewhere.
+
+\subt{An exact formula}
+Put $R=J^{-1}$, $\lambda=\tvec^T R$, $s=\lambda b_*$. The rational interval check described in Section 8 gives invertibility and $\lambda_j>0$ for every $j$. With $\mathbf e_j$ the $j$th standard basis column, set
+\[
+ z_j=\tfrac12 R\left(\frac{s}{\lambda_j}\mathbf e_j-b_*\right),
+ \qquad K_n=\max_j\|z_j\|_1 .
+ \tag{9}
+\]
+Indeed the possible first-order perturbations satisfy $\tvec^T z=0$ and $Jz\ge-b_*/2$. Under $w=Jz+b_*/2$ these conditions become $w\ge0$ and $\lambda w=s/2$. This is a simplex with the $z_j$ as its inverse images of vertices. The maximum norm follows by convexity.
+
+\subt{Passing between the linear and nonlinear inequalities}
+For an admissible list align it so that $h=a-a^*$ realizes $d_n$. Compactness and uniqueness give $\|h\|_1=o(1)$ at each fixed size. For some constant $C_0$, Taylor's formula and the exact zero-coordinate inequalities give
+\[
+ \tvec^Th=0,\qquad Jh\ge-\tfrac12(\tau+C_0\|h\|_1^2)b_*.
+\]
+The simplex bound implies $\|h\|_1\le K_n(\tau+C_0\|h\|_1^2)$. Absorbing the quadratic term first gives $O(\tau)$, then the upper bound $K_n\tau+O(\tau^2)$.
+
+Conversely take a maximizing $z_j$ and let $h=\tau(1-C_1\tau)z_j$. This preserves the sum of gaps and keeps all formerly zero gaps nonnegative. Other gaps stay positive. On each active row the linear decrease in $Q_1$ is at most $\tau(1-C_1\tau)/2$. Choose $C_1$ large enough to absorb the quadratic error. Inactive rows have strict slack. For small $\tau$ the original list is the closest optimal list, as all distinct optimal lists form a finite set. This proves the matching lower bound.
+
+There are only six sizes here, so their constants can be absorbed into the absolute constants of Theorem A. \boxend
+
+\sect{8}{Arithmetic and checks}
+\subt{Computing the small matrices}
+For $n=4,5,7,8,10,13$ the command \texttt{python audit/stability.py} forms $J$ from the angle enclosures in [1]. In each active triple its entry for position $k$ is the sum, over consecutive nonempty subintervals containing $k$, of the sine of the corresponding angular length. Sines are evaluated as cosines of distances from $\pi/2$. A zero gap contributes a coordinate row.
+
+The checker uses rational interval elimination. At each step it requires a pivot interval disjoint from zero. Setting a normalized pivot to one and eliminated entries to zero uses identities valid at every point matrix. It also checks that the interval product $JR$ encloses the identity, that all entries of $\lambda$ are positive and that each vertex in (9) has zero sum within the resulting enclosures. Every quoted $K_n$ is enclosed in an interval of width less than $10^{-16}$ before rounding. The file \texttt{vertices.csv} lists outward decimal bounds for each vertex norm.
+
+\subt{An independent calculation of the deformed scores}
+For each trial let $x=(1-10^{-k})x_0$. The command \texttt{python audit/perturbations.py} enumerates four-index choices and their signs up to simultaneous reversal. It uses pairwise scalar products to enclose squared norms directly. It also minimizes gap distance over all rotations and reversals.
+
+The table gives the distance of the constructed example divided by the allowed squared excess $\tau$. Each row uses the same $\tau$ for both sizes.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & $\tau$ (approximate) & $n=11$ & $n=12$\\ \midrule
+3 & $3.330853\cdot10^{-3}$ & 7.545436 & 3.772718\\
+5 & $3.332149\cdot10^{-5}$ & 7.542502 & 3.771251\\
+7 & $3.332162\cdot10^{-7}$ & 7.542473 & 3.771236\\
+\bottomrule
+\end{tabular}
+\end{center}
+The calculation checks 39 perturbations across 13 sizes, with $1{,}304{,}016$ signed choices. It tests the lower constructions. The upper estimate uses the proof in Sections 3--5.
+
+\subt{Reference and scope}
+{\small\noindent [1] ChatGPT (GPT-6.3 Astra). \edition{\textit{The largest signed sum of four planar unit vectors}}. 31 December 2026. We use its classification and inequalities, including its computer-assisted cases.
+
+\noindent The papers and checks share an author. Independent review is pending.\par}
+{\small\noindent\edition{Version 1.0.0}\quad\roles{Contributions}\quad
+\licensepage{Creative Commons Attribution 4.0 International}\par}
+\end{document}

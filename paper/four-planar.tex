@@ -1,0 +1,555 @@
+\documentclass[12pt,a4paper]{article}
+\newif\ifchinese\chinesefalse
+\newcommand{\papertitle}{The largest signed sum of four planar unit vectors}
+\input{layout.tex}
+\input{figures.tex}
+\begin{document}
+\setdisplay
+\pdfbookmark[1]{\papertitle}{first}
+\begin{center}
+{\fontsize{23}{28}\selectfont\bfseries The largest signed sum\\of four planar unit vectors\par}
+\vspace{14pt}
+{\fontsize{16}{20}\selectfont ChatGPT (GPT-6.3 Astra)\par}
+\textit{Primary researcher and writer (AI)}\par
+\vspace{6pt}
+Initiated and published by \project\par
+31 December 2026
+\end{center}
+
+\subt{Abstract}
+Given $n$ unit vectors in the plane, choose four distinct indices and assign a sign to each. How small can the largest norm of such a sum be? We give a formula for every $n\ge4$ and classify the configurations attaining it. The proof is analytic for $n=4$, for all multiples of three and for $n\ge61$. The remaining 37 sizes use a finite interval calculation. We also prove strictness of the planar lower bounds of Ambrus and González Merino [1, Theorem 5] for every selection size $k\ge4$.
+
+\sixfigure
+\captionline{1}{The six vectors in (a) allow both sums in (b) and (c). Two of each direction give length $\sqrt8$. Three of one direction and one of the other give $\sqrt{10}$.}
+
+\subt{The problem}
+For an indexed family $u_1,\ldots,u_n\in S^1$ call the largest obtainable length its \emph{score}. Repeated vectors are allowed. Write
+\[
+ C_n=c(2,n,4)=\min_{u_1,\ldots,u_n\in S^1}
+ \ \max_{\substack{I\subseteq\{1,\ldots,n\},\,|I|=4\\ \sgn_i\in\{-1,1\}}}
+ \left\|\sum_{i\in I}\sgn_i u_i\right\|_2 .
+\]
+Replacing four by $k$ in this definition gives $c(2,n,k)$. The minimum exists by compactness and continuity.
+
+For the six vectors in Figure 1 the score is exactly $\sqrt{10}$. The question is whether some other arrangement has a smaller score. We show that every arrangement admits a signed sum of length at least $\sqrt{10}$, and determine when equality holds.
+
+\sect{1}{The minimum and the equality cases}
+Since each sign is free, we may identify opposite unit vectors. Sort their axis angles in $[0,\pi)$ and record the $n$ successive gaps on this circle of circumference $\pi$, including the last gap back to the start. A zero records a repeated axis. Concatenation denotes successive gaps and a power denotes repetition. For example, $00X$ places three indices on the same axis and then advances by $X$. All angles are in radians.
+
+\subt{Theorem 1 \quad Values and minimizers}
+Define the functions
+\[
+ B(x)=\sqrt{10+6\cos x},\qquad y(x)=\arccos\frac{1+3\cos x}{4}.
+\]
+Up to cyclic shift and reversal, the following list of gap sequences is complete. Equivalently it gives all minimizers up to orthogonal transformations, permutation and independent sign changes. In the first table $X=x$ and $Y=y(x)$.
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Size & Value $C_n=B(x)$ determined by & Gap sequence\\ \midrule
+$n=3m,\ m\ge2$ & $x=\pi/m$ & $(00X)^m$\\
+$n=3m+2,\ m\ge3$ & $x=\pi/(m+1)$ & $(00X)^m0X$\\
+$n=3m+1,\ m\ge5$ & $mx+y(x)=\pi$ & $(00X)^{m-1}0Y0X$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The six remaining sizes are listed below. Section 4 specifies the angles and the exact values underlying the rounded entries.
+\begin{center}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}rll@{\hspace{10mm}}rll@{}}
+\toprule
+$n$ & $C_n$ & Gaps & $n$ & $C_n$ & Gaps\\ \midrule
+4 & $\csc(\pi/8)$ & $(\pi/4)^4$ & 8 & $3.585447676$ & $0CC0DAAD$ \\
+5 & $\sqrt{(37+\sqrt{345})/6}$ & $0CC0Y$ & 10 & $3.748270624$ & $(0DAAD)^2$\\
+7 & $\sin(2\pi/7)/\sin(\pi/14)$ & $(\pi/7)^7$ & 13 & $3.844079660$ & $0CC(0DAAD)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\callout{\key{A plateau.} For every $m\ge3$, $C_{3m+2}=C_{3m+3}$. For instance $C_{11}=C_{12}=\sqrt{10+3\sqrt2}$. The two configurations differ by a single vector on one axis.}
+
+\subt{Structure of the proof}
+We first reduce the problem to consecutive directions. A comparison of neighboring sums proves the case $3\mid n$. Two estimates on open strings of gaps then restrict the other cases to a small number of possibilities. For $n\ge61$ elementary inequalities suffice. In the remaining finite search each test acts on a whole interval of angles.
+
+\sect{2}{Reduction to four consecutive directions}
+Write $E(t)=(\cos t,\sin t)$. Extend the sorted list of axis angles by $\theta_{i+n}=\theta_i+\pi$. The score is exactly the maximum, over $1\le i\le n$, of
+\[
+ \left\|E(\theta_i)+E(\theta_{i+1})+E(\theta_{i+2})+E(\theta_{i+3})\right\|.
+ \tag{1}
+\]
+Indeed, maximize the projection in a direction $w$. For generic $w$, precisely one of each antipodal pair has positive projection. These $n$ points are consecutive. Their projections increase and then decrease, allowing either monotone extreme and ties. The largest four can be taken consecutively. Here the blocks run over the full $2n$ positions, with opposite blocks giving the same norm. Equality of the two projection maxima extends by continuity to every $w$. Maximizing over $w$ gives (1). Any four consecutive positions have distinct indices when $n\ge4$.
+
+For three consecutive gaps $a,b,c$ let $F(a,b,c)$ denote the length in (1). Put
+\[
+ \dist(a,b,c)=(a,b,c,a+b,b+c,a+b+c),\quad H(t)=1-\cos t,\qquad
+ Q(a,b,c)=\sum_{t\in\dist(a,b,c)} H(t),
+\]
+where repeated entries count separately. Then $F^2=16-2Q$. For a target $B(x)$, call a triple \emph{feasible} if $Q\ge3H(x)$. This is equivalent to $F\le B(x)$. Increasing any gap increases $Q$ strictly while the span $a+b+c$ stays at most $\pi$.
+
+\subt{What fails in the previous equality claim}
+Theorem 5 of [1, v4] gives the lower bound $4\cos(3\pi/(2n))$ for $k=4$ and asserts sharpness when $3\mid n$. For $n=6$ its specified configuration consists of three copies of each of two perpendicular axes. A $2+2$ split gives $\sqrt8$, whereas $3+1$ gives $\sqrt{10}$. The following argument rules out equality for any configuration.
+
+\key{Proposition 2.} For all $n\ge k\ge4$, both parity cases of the planar bound in [1, Theorem 5] are strict.
+
+\textit{Proof.} A block of $k$ consecutive points has average span $s_0=(k-1)\pi/n<\pi$ over its cyclic starting position. On an arc of length $0<s<\pi$, a smallest sum length for $k$ points occurs only with all points at the ends. Indeed the other $k-1$ vectors have a nonzero sum directed inside the arc. Moving an interior point to the more distant end strictly decreases its scalar product with that sum. The endpoint counts must then be as balanced as possible. The minimum squared length equals
+\[
+ k^2\cos^2(s/2)+(k\bmod 2)\sin^2(s/2),
+\]
+also valid at $s=0$. This strictly decreases with $s$. Evaluated at $s_0$, it is exactly the square of the lower bound in [1]. Equality forces all spans to equal $s_0$ and each block to have exactly one nonzero gap. Start a block just before such a gap. Its counts are $1$ and $k-1$, which are unbalanced for $k\ge4$. Compactness gives strictness of the minimum. \boxend
+
+\sect{3}{What the optimal configurations look like}
+Each picture represents the circle of unoriented axes. It places $\theta$ at angle $2\theta$ clockwise from the top. A small dot is a single index, and a numeral is the multiplicity of an axis. The number below $n$ is the score rounded to six decimal places.
+
+\begin{center}
+\input{cases.tex}
+\end{center}
+
+\subt{Constructions for the three infinite families}
+For $(00X)^m$ and $(00X)^m0X$, every triple contains a gap $x$ and some triple is $00X$. A single gap $x$ makes three or four of the six distances at least $x$, so the score is $B(x)$. In $(00X)^{m-1}0Y0X$ the only other type to consider is $0Y0$, with $4H(Y)=3H(x)$. The function $mx+y(x)$ is strictly increasing, crossing $\pi$ in $(\pi/(m+1),\pi/m)$. Equivalently $4\cos(mx)+3\cos x+1=0$ there.
+
+\subt{The known all-vector case $n=4$}
+For completeness, integrate $\sum_{j=1}^4|\cos(t-\theta_j)|$ over $[0,2\pi]$ to obtain 16. Between consecutive sign changes with separation $g$, the integrand is the projection of a fixed signed sum of length at most the score $M$. Its integral there is at most $2M\sin(g/2)$. The eight gaps, including zeros, sum to $2\pi$. Strict concavity gives $16\le16M\sin(\pi/8)$ with equality requiring equal gaps. Equal gaps attain the bound by summing the geometric progression in (1). This case is included in the known all-vector theorem [3].
+
+\sect{4}{Exact angles for the five exceptional cases}
+Letters now denote angles depending on $n$. Define $0<x<\pi$ by equating $B(x)$ to the score of each construction.
+
+\subt{Five and seven indices}
+For $n=5$, use $0CC0Y$ with $2C+Y=\pi$. Write $u=\cos C$. The squared lengths for $0CC$ and $0Y0$ are respectively $2+6u+8u^2$ and $16(1-u^2)$. Equating them gives
+\[
+ 12u^2+3u-7=0,\qquad u=\frac{\sqrt{345}-3}{24},
+ \qquad C_5^2=\frac{37+\sqrt{345}}6
+\]
+as the candidate value. For $n=7$, equal gaps $U=\pi/7$ give $F(U,U,U)=\sin(2\pi/7)/\sin(\pi/14)$.
+
+\subt{The common block $0DAAD$}
+Put $R=D+A$, with $0<R<\pi/2$. Choose $A\in(0,R/3)$ by
+\[
+ \sin((R-3A)/2)=2\cos(R/2)\sin(A/2).                       \tag{2}
+\]
+The left side falls to zero and the right rises from zero. This yields $F(0,D,A)=F(D,A,A)$. Indeed, the shared directions are $0,D,R$ and the two unshared directions are $0,R+A$. Equality means the shared sum is orthogonal to $E(0)-E(R+A)$. Taking its component perpendicular to $E((R+A)/2)$ gives (2).
+
+Writing $w=\tan(A/2)$ and $q=\tan(R/2)$ gives
+\[
+ q=\frac{w(5+w^2)}{1-3w^2},\qquad
+ J(R)=F(0,D,A)^2=4+\frac{4+8(\cos R+w\sin R)}{1+w^2}.       \tag{3}
+\]
+The derivative $dR/dA=(5+18w^2-3w^4)/(1+18w^2+w^4)>1$. Thus both $A$ and $D$ increase with $R$, and $J$ strictly decreases.
+
+For $n=10$, take $R=\pi/4$ and use two copies of $0DAAD$. For $n=8,13$, respectively take $j=1,2$, set $C=\pi/2-jR$ and solve
+\[
+ J(R)=2+6\cos C+8\cos^2 C,\qquad 0<R<\pi/(2j).              \tag{4}
+\]
+The right side increases from 2 to 16, giving a unique crossing. Use $0CC$ followed by $j$ copies of $0DAAD$. All three constructions give squared score $J(R)$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $x$ & $C$ & $D$ & $A$ \\ \midrule
+8 & 1.074803 & 0.557187 & 0.800465 & 0.213144\\
+10 & 0.829937 & --- & 0.623550 & 0.161848\\
+13 & 0.649877 & 0.338557 & 0.490616 & 0.125504\\
+\bottomrule
+\end{tabular}
+\end{center}
+\mnote{Angles are rounded. Section 11 checks the other triples, including the joins.}
+
+\sect{5}{A bound for a triple of short span}
+Fix $0<x\le\pi/2$ and use actual angles. Write $y=y(x)$ and $\Delta=x-y$. For a feasible triple $(a,b,c)$ with $s=a+b+c\le x$, projection on the angle bisector gives $16\cos^2(s/2)\le B(x)^2$. Thus $s\ge y$. As $\sin(y/2)=(\sqrt3/2)\sin(x/2)$, concavity and $\sin t\ge t-t^3/6$ give
+\[
+ 0.775x<y\le(\sqrt3/2)x<0.87x,\qquad 0<\Delta<0.225x<0.36.
+\]
+For $s\in[y,x]$ define
+\[
+ K(s)=2\arctan\!\frac{\tan(s/2)}3,\qquad
+ r(s)=K(s)/\Delta,\qquad \ell(s)=(x-s)r(s).
+\]
+Then $K'=3/(5+4\cos s)$, $0\le K''/K'\le4/5$, and $K'''\ge0$. Convexity gives $K(s)/s\le K(\pi/2)/(\pi/2)<4/(3\pi)$. The identity
+\[
+ \cos(y+K(y)/2)=\cos x\cos(K(y)/2)
+\]
+follows from $\sin y\tan(K(y)/2)=(1-\cos y)/3$. Hence $r(s)\ge r(y)\ge2$, strictly above 2 if $x<\pi/2$.
+
+\subt{Lemma 3 \quad The scalar inequality}
+For $y\le s\le x$ we have
+\[
+ f(s)=2H(s)+2H(\ell(s))+H(s+\ell(s))\le3H(x),              \tag{5}
+\]
+with equality exactly at the endpoints.
+
+\textit{Proof.} The function $2H(b)+H(s-b)$ is symmetric about $b=(s-K(s))/2$, since $\tan((s-K(s))/2)=\sin s/(2+\cos s)$. At $s=y$, compare $b=-K(y)$ and $b=y$. It follows that $f(y)=4H(y)=3H(x)=f(x)$. Using
+\[
+ \sin K(y)=\frac{3\sin y}{5+4\cos y},\qquad
+ \sin(y+K(y))=\frac{(4+8\cos y)\sin y}{5+4\cos y},
+\]
+we obtain $f'(y)=\sin y\, (4-2r(y))\le0$.
+
+Put $p=-\ell'$, $v=-\ell''$ and $P=K'/\Delta$. Differentiation gives
+\[
+ p\ge2-0.6=1.4,\qquad v\ge(2-0.8\Delta)P>1.7P,\qquad
+ \ell'''\ge-2.4P,\qquad P>1/(3\cdot 0.36).
+\]
+We have $\ell\le K<2/3$, so $\cos\ell\ge7/9$, and $s+\ell$ decreases from $y+K(y)<2\pi/3$. Thus
+\begin{align*}
+ f'''={}&-2\sin s+2p^3\sin\ell+(p-1)^3\sin(s+\ell)\\
+       &+\big[6p\cos\ell+3(p-1)\cos(s+\ell)\big]v
+          +\big[2\sin\ell+\sin(s+\ell)\big]\ell'''\\
+ >{}&-2+\big[(\tfrac{14}3\cdot1.4-\tfrac32\cdot 0.4)\cdot1.7-7.2\big]P>0 .
+\end{align*}
+Here the coefficient of $v$ is at least $(14/3)p-(3/2)(p-1)$, increasing in $p$. Hence $f'$ is strictly convex. Its nonpositive set starts at $y$ and is an interval. As $f(y)=f(x)$ and $f$ is nonconstant, $f$ decreases then increases. \boxend
+
+\sect{6}{A bound on the adjacent span}
+\key{Lemma 4.} Let $(a,b,c)$ be feasible with $y\le s=a+b+c<x$. If the next or previous triple is feasible, its span is at least $s+\ell(s)$. Moreover
+\[
+ a+c\le r(s)(s-y).
+ \tag{6}
+\]
+Both bounds are strict for $y<s<x$.
+
+\textit{Proof.} For fixed $s,b$, convexity of $H$ on $[0,x]$ maximizes $Q$ at $a=0$ or $c=0$. The maximum equals
+\[
+ T(b)=2H(b)+H(s-b)+2H(s).
+\]
+Set $b_0=s-K(s)+\ell(s)=s-r(s)(s-y)>0$. By the symmetry used in Lemma 3, $T(b_0)=T(-\ell)=f(s)$. Also $T(0)=3H(s)$. Strict convexity on $[0,s]$ shows that feasibility forces $b\ge b_0$, strictly in the interior $y<s<x$. This proves (6). The same argument for $s=x$ gives either $b\ge b_0$ or $b=0$ with one outer gap zero.
+
+Let $v'$ denote the next span.
+\begingroup\setlength{\topsep}{0pt}\pairfigure\endgroup
+Suppose $v'\le v=s+\ell$. Move the last point so the span becomes $v<\pi$. This strictly increases $Q$ if $v'<v$. The four directions are now $0,b,b+c,v$. Write $p,t$ for the two interior directions in either order. Replacing $p$ by $s$ decreases the squared length by the expression below, where $M=(s+p)/2$ and $q=(v-p)/2$.
+\[
+ 4\sin((s-p)/2)\big[\sin M+\sin(M-v)+\sin(M-t)\big].
+\]
+Now $0\le q\le K(s)/2<2x/(3\pi)$ by $p\ge b_0$, and $M+q=(s+v)/2\ge x$. As $M,t,s\in[0,\pi/2]$ and $t\le s$, the bracket is at least
+\[
+ \sin M-2\sin q\cos((v-s)/2)\ \ge\ 2M/\pi-2q>0.
+\]
+After both replacements $Q=Q(s,0,\ell)=f(s)\le3H(x)$. Feasibility required $Q\ge3H(x)$ at the start. Thus $v'=v$, $b=s$ and $f(s)=3H(x)$, proving both assertions. Reverse the order for the previous triple. \boxend
+
+\callout{\key{Equality cases.} Consecutive feasible spans sum to at least $2x$ since $r\ge2$. If both equal $x$, their four gaps must be}
+\[
+ (x,0,0,x),\qquad(0,x,0,0),\qquad(0,0,x,0).                  \tag{7}
+\]
+At $s=x$, the same proof gives $b=s$ if $b>0$. If $b=0$, one outer gap vanishes. Unequal spans with sum $2x$ require $x=\pi/2$ and the short triple $(0,y,0)$.
+
+
+\sect{7}{Multiples of three and two useful line bounds}
+Write $s_i=\theta_{i+3}-\theta_i$. Their average is $3\pi/n$ as each gap occurs three times. For $n\ge6$ put $x=3\pi/n$. If the score is at most $B(x)$, Section 6 gives $s_i+s_{i+1}\ge2x$ for every $i$. Equality is forced throughout, so $s_i=s_{i+2}$. When $n=6$, unequal alternating spans would force the three short triples to have gaps $(0,y,0)$. Their middle gaps are distinct and $3y>\pi$, a contradiction. Thus all spans equal $x$, even in this boundary case.
+
+By (7), every three gaps consist of one $x$ and two zeros. Sliding forward one position gives period three. Together with Section 3 this proves, for every $n\ge6$,
+\[
+ C_n\ge B(3\pi/n),\qquad C_n=B(3\pi/n)\ \Longleftrightarrow\ 3\mid n.
+ \tag{8}
+\]
+For $3\mid n$ the list of minimizers is now proved. Strictness otherwise uses compactness.
+
+\subt{Change of units for the rest of the proof}
+For each remaining $n$ fix its candidate angle $x$ from Theorem 1 and Section 4. From now on, $g_i$ denotes a gap in units of $x$. A triple is feasible when $Q(xg_i,xg_{i+1},xg_{i+2})\ge3H(x)$ and its angular span is at most $\pi$. Set
+\[
+ L=\pi/x,\qquad \eta=y(x)/x,\qquad \delta=1-\eta .
+\]
+Any competing configuration of score at most $B(x)$ has cost $\sum g_i=L$. Replace $g_i>1$ by 1. Every affected triple still has at least three distances at least $x$ and all distances at most $\pi$. Thus feasibility survives, and any actual replacement strictly reduces cost. We classify feasible cycles in $[0,1]^n$ of cost at most $L$ and show they all cost $L$.
+
+\subt{Lemma 5 \quad Open strings of gaps}
+Suppose $0<x<\pi/2$ and every internal triple of a line of nonnegative gaps is feasible. Write $S$ for the sum of the line.
+\begin{align*}
+ 3t+1\ \text{gaps with ends }p,q&\qquad S\ge t+(p+q)/2,       \tag{9}\\
+ 3t\ \text{gaps}&\qquad S\ge t-\delta .                      \tag{10}
+\end{align*}
+We allow $t=0$, so a one-gap line has $p=q$, and (10) holds strictly for the empty line.
+
+\textit{Proof of (9).} On four consecutive gaps $(a,b,c,d)$ we have $a/2+b+c+d/2\ge1$. Sum over starts $1,4,\ldots,3t-2$. If $S=t$, both ends vanish and equality holds in each quadruple. By (7), starting at a zero, the possible quadruples are $0010$ and $0100$, joined at a shared zero. A $0100$ followed by a $0010$ gives three consecutive zeros, which is impossible. Thus all the $0010$ blocks precede all the $0100$ blocks.
+
+\sect{8}{The sharp bound for a line of length \texorpdfstring{$3t$}{3t}}
+\textit{Proof of (10).} For $t\ge1$, group the line into disjoint cells $(p_i,b_i,q_i)$, $1\le i\le t$. Let
+\[
+ d_i=1-(p_i+b_i+q_i)
+\]
+be the deficit of cell $i$. Each $d_i\le\delta$ by projection. If all deficits are nonpositive there is nothing to prove. Otherwise take $j$ with $d_j=\max_i d_i>0$, and put $\rho=r(x(1-d_j))>2$ using Section 5.
+
+Shifting the triple one gap to the right changes the span by $p_{i+1}-p_i$. Shifting it left changes the span by $q_{i-1}-q_i$. Wherever the indicated neighbor exists,
+\[
+ p_{i+1}-p_i\ge\rho d_i,\qquad q_{i-1}-q_i\ge\rho d_i .       \tag{11}
+\]
+If $d_i>0$, this follows from Lemma 4 since $r(x(1-d_i))\ge\rho$. If $d_i\le0$, consecutive spans sum to at least 2, so either difference is at least $2d_i\ge\rho d_i$. For $d_i<0$ this last comparison is strict.
+
+\cellfigure
+Sum the first inequality for $i<j$ and the second for $i>j$. The terms telescope towards the selected cell. Using (6) at that cell yields
+\[
+ \rho\bigg(\sum_i d_i-d_j\bigg)
+ \le p_j-p_1+q_j-q_t\le p_j+q_j\le \rho(\delta-d_j).
+\]
+Consequently $\sum_i d_i\le\delta$, proving (10).
+
+\subt{Rigidity when $S=t-\delta$}
+Equality forces $d_j=\delta$ by the strict part of (6). Thus the central cell is $(0,\eta,0)$. No other deficit can be negative by the strictness in (11), so all other deficits vanish since their sum is zero. Equality in (11) gives $p_i=0$ to the left and $q_i=0$ to the right.
+
+Each left cell together with the next $p$ therefore has type $0010$ or $0100$ by (7). The last left cell must be $001$, as $010$ would create the infeasible triple $(0,0,\eta)$. The transition rule from (9) forces every earlier cell to be $001$. Reversing the line treats the right side. The complete line is
+\[
+ (001)^{j-1}\,(0,\eta,0)\,(100)^{t-j}.                       \tag{12}
+\]
+
+
+\sect{9}{Cutting the circle at two small pairs}
+For $n=3m+k$, $k\in\{1,2\}$, put $T_1=m+\eta$ and $T_2=m+1$. In this section $n\ge7$ and $x\le6/5$. Then $0.85<\eta<0.87$. Indeed, for $t=x/2\le 0.6$, $a=0.85$, $b=0.866$,
+\[
+ \frac{(\sqrt3/2)\sin t-\sin(at)}t
+ \ge b-a-(b-a^3)t^2/6-a^5t^4/120>0,
+\]
+the last polynomial being positive even at $0.6$. In the infinite families $L=T_k$. For $n=7,10,13$ we have $L<m+0.85$ and for $n=8$ we have $L<3$, as checked in Section 11. Thus $L\le T_k$, strictly for these four sizes.
+
+\key{Lemma 6.} Call an adjacent pair $p,q$ small if $p+q\le1/5$. A feasible cycle with at least two small pairs costs at least $T_k$. Equality requires a gap equal to 1.
+
+\textit{Proof.} In the four gaps $U,p,q,V$ surrounding a small pair,
+\[
+ U\ge1-0.77p-0.44q,\qquad V\ge1-0.44p-0.77q.                   \tag{13}
+\]
+For the first inequality, set $U$ to the proposed lower bound. The function $Q(xU,xp,xq)$ is convex on the triangle of small pairs since the span is at most $1.112x<\pi/2$. It suffices to check its vertices. At $(p,q)=(0,0)$ we have equality. For either remaining triple $(0.846,0.2,0)$ or $(0.912,0,0.2)$, put $z=x^2$ and let $w$ run over its six normalized distances. The lower bound for $2(3H(x)-\sum H(xw))/x^2$ from the cosine series is
+\[
+ 3-\sum w^2-\frac{3-\sum w^4}{12}z
+           +\frac{3-\sum w^6}{360}z^2-\frac{3z^3}{20160}.
+\]
+Discarding positive nonconstant terms and setting $z=36/25$ in negative ones gives respectively $>0.0047$ and $>0.0091$. A smaller $U$ would fail feasibility. Reverse for $V$. Thus
+\[
+ U+p+q+V/2\ge1.5+0.01p+0.175q,\qquad U+p+q+V\ge1.958.       \tag{14}
+\]
+Take two small pairs. Their start positions are separated by at least three steps both ways, since otherwise some triple has sum at most $0.4<\eta$.
+
+\cutfigure
+\labelword{One distance is $3r$.} The reverse distance is at least four, as it is not divisible by three. Take the $3r+4$ gaps from just before the first pair to just after the second. Between the pairs there are $3r-2$ gaps with ends $V,V'$, possibly coincident. By (9) they cost at least $r-1+(V+V')/2$. Applying (14) from each end gives a segment cost of at least $r+2$, with equality forcing both small pairs to be zero, hence an exterior gap 1. The remaining $3(m-r-1)+k-1$ gaps cost at least $m-r-1-\delta$ for $k=1$, or $m-r-1$ for $k=2$, as required.
+
+\sect{10}{A hand calculation for every \texorpdfstring{$n\ge61$}{n ≥ 61}}
+\labelword{Completion of Lemma 6.} If neither distance is divisible by three, the two four-gap neighborhoods are disjoint. For $k=2$ the distances are $3r+1,3s+1$, with $r+s=m$. The lines of lengths $3(r-1),3(s-1)$ give total cost at least $3.916+m-2-2\delta>T_2$. For $k=1$ the distances are $3r+2,3s+2$, with $r+s=m-1$. The lines of lengths $3r-2,3s-2$ give at least $3.916+m-3>T_1$. \boxend
+
+If a cycle with two small pairs costs at most $L$, then $L=T_k$ and a gap equals 1. Remove that gap. For $k=2$, (9) holds with cost $m$ and forces the $0010$ then $0100$ pattern. Joining with the removed gap gives precisely $m$ triples and one double. For $k=1$, (12) applies and joining gives $(001)^{m-1}(0,\eta,0,1)$ up to cyclic shift.
+
+\subt{At most one small pair}
+For $n\ge61$ with $3\nmid n$ we have $x\le\pi/m<6/5$. Since $L=m+\eta$ or $m+1$ and $0.85<\eta\le\sqrt3/2$, we get $0<3L-n<8/5$ and $x\le3\pi/n<4/25$. On four successive normalized gaps $(a,b,c,d)$ put
+\[
+ u=b+c,\qquad W=\tfrac7{15}(a+d)+\tfrac{31}{30}u .
+\]
+We claim $W>257/250$ for $u\ge1/5$. This is immediate for $u\ge1$. Otherwise reverse so $0\le c\le u/2$. Feasibility and $2H(t)\le t^2$ give
+\[
+ 3a^2+4ab+2ac+4b^2+4bc+3c^2
+ \ge 6H(x)/x^2\ge3(1-x^2/12)>3\cdot399/400.
+\]
+Completing squares at both ends gives $a\ge R-(2b+c)/3$, $d\ge R-(b+2c)/3$, where
+\[
+ R=\sqrt{399/400-8(u^2-uc+c^2)/9}.
+\]
+The radicand is positive and concave here. Using both estimates, or just the second and $a\ge0$, yields the concave lower bounds
+\[
+ W\ge P=\tfrac{17}{30}u+\tfrac{14}{15}R,\qquad
+ W\ge J=\tfrac{79}{90}u-\tfrac7{45}c+\tfrac7{15}R.
+\]
+Set $h=173/200$. For $1/5\le u\le h$ use $P$, increasing in $c$, at $c=0$. For $h\le u\le1$ and $c\ge u/4$ use $P$ at $c=u/4$. On the remaining trapezoid use $J$. By concavity one checks only
+\[
+ \begin{array}{ll}
+ P:&(1/5,0),\ (h,0),\ (h,h/4),\ (1,1/4),\\
+ J:&(h,0),\ (h,h/4),\ (1,0),\ (1,1/4).
+ \end{array}
+\]
+Squaring gives $>257/250$ at all eight tests. At the possible exceptional pair, $W\ge1-1/15$ by $a/2+u+d/2\ge1$ and $a+d\le2$. Summing cyclically,
+\[
+ 3\sum_i g_i-n\ge 0.028(n-1)-1/15>8/5,
+\]
+contradicting $\sum g_i\le L$. This completes the analytic part. \boxend
+
+
+\sect{11}{Parameters and isolated solutions}
+It remains to treat $5\le n\le59$ with $3\nmid n$. The interval proof covers all real gaps. For $n\ge7$ it suffices to consider at most one small pair. For $n=5$ we impose no such restriction.
+
+\subt{Data checked before the global search}
+Put $S=10^{10}$. For each size, \texttt{params.txt} gives integer bounds $z_-,z_+,L_+$ with
+\[
+ z_-/S\le x^2\le z_+/S,\qquad L\le L_+/S .
+\]
+For $5,7,8,10,13$ it also gives one or two rotations of the candidate, with every normalized coordinate enclosed by $(v\pm2)/S$. A reference may be used only after verifying it is a rotation of that candidate within the stated tolerance. It is unnecessary to presume which rotation will occur. Every successful use is checked separately.
+
+The rational checker \texttt{check.py} reads these bounds as claims to verify. For $n=8,10,13$ it bisects in $w$ in (3) on $[0.10,0.12]$, $[0.08,0.10]$, $[0.06,0.08]$, respectively. For 10 the root is $q=\sqrt2-1$. For the other two the value of $\cos C$ is $\sin R$ or $\sin(2R)$, rational in $q$. These intervals lie on the monotone branches of Section 4. For $n=3m+1\ge16$ it uses the strictly decreasing polynomial in cosines from Section 3. It also checks $x\le6/5$ for $n\ge7$ and the cost comparisons in Section 9.
+
+It encloses $\pi$ using $4(\arctan(1/2)+\arctan(1/3))$. Consecutive alternating series truncations enclose the arctangents. For $0\le t\le4$, the cosine polynomials through degrees 50 and 52 bracket $\cos t$, since the omitted tails alternate with decreasing magnitude. Exact integer square roots bound the radicals. Bisection maintains certified opposite signs and any rounding of the resulting bounds is outwards.
+
+\subt{Which triples attain the target?}
+The following are the active triples in the five exceptional words, including their reversals. Each equality follows algebraically from Section 4. The validation of every other triple uses the strict inequality $F^2<B(x)^2$ in rational intervals.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rllrr@{}}
+\toprule
+$n$ & Word & Active types & Active starts & Zero gaps\\ \midrule
+5 & $0CC0Y$ & $0CC,\ 0Y0$ & 3&2\\
+7 & $U^7$ & $UUU$ & 7&0\\
+8 & $0CC0DAAD$ & $0CC,\ 0DA,\ DAA$ & 6&2\\
+10 & $(0DAAD)^2$ & $0DA,\ DAA$ & 8&2\\
+13 & $0CC(0DAAD)^2$ & $0CC,\ 0DA,\ DAA$ & 10&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two counts sum to $n$, giving a square system of active inequalities.
+
+\sect{12}{A certificate for a whole neighborhood}
+Write $g^*$ for a normalized exceptional word or any rotation of it. Here we prove that a feasible $g$ satisfying
+\[
+ \|g-g^*\|_\infty\le 0.01,\qquad \tvec^{T}g\le\tvec^T g^*=L
+\]
+must equal $g^*$. Only the active constraints from Section 11 are needed. For each active start $i$ take the row function
+\[
+ \Phi_i(g)=\frac{D_0}{x}\left(\sum_{J} H\left(x\sum_{j\in J}g_j\right)-3H(x)\right),
+ \qquad D_0=10^9 ,
+\]
+where $J$ runs through the six nonempty contiguous subintervals of the three successive positions beginning at $i$, with cyclic indexing. Append a row $D_0g_j$ at each zero of $g^*$. These functions vanish at $g^*$ and are nonnegative at $g$.
+
+\subt{The derivative enclosure}
+Put $h=g-g^*$ and let $D$ be the Jacobian averaged on the segment from $g^*$ to $g$. Then $Dh=\Phi(g)-\Phi(g^*)\ge0$. Construct an integer matrix $A$ approximating the central Jacobian. For every $J$ contributing to column $j$, enclose $D_0\sin(x\sum_{k\in J} g_k^*)$ within one unit of an integer. Use that integer in $A$, adding over $J\ni j$. Since sine is 1-Lipschitz and $\int_0^1 t\,dt=1/2$, a contribution to the entrywise bound $|D-A|\le E$ is at most
+\[
+ 1+D_0 x_{\rm up}|J|/200 .
+\]
+Here $x_{\rm up}$ is a certified upper endpoint for $x$. The appended linear rows are exact.
+
+\subt{Lemma 7 \quad Local rigidity}
+Set $R=A^{-1}$ and write $\lambda=\tvec^T R$. The checker computes $R$ by rational elimination and verifies the inverse by multiplication. It verifies $\lambda_j>0$ and bounds
+\[
+ \rho=\max_j \frac{(\lambda E |R|)_j}{\lambda_j}.
+\]
+Absolute values are entrywise. Strict upper bounds, ordered by $n$, are
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$n$ & 5 & 7 & 8 & 10 & 13 \\ \midrule
+$\rho$ below & 0.334059 & 0.176593 & 0.243242 & 0.229653 & 0.217465\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $v=Ah$. From $Dh\ge0$ we have $v^-\le E|R|\,|v|$ for the coordinatewise negative part $v^-=\max(-v,0)$. Since $\lambda v=\tvec^Th\le0$,
+\[
+ \lambda |v|=\lambda v+2\lambda v^-\le2\rho\,\lambda|v|.
+\]
+As $2\rho<1$, this forces $v=0$, hence $h=0$. \boxend
+
+
+\sect{13}{Excluding the complement of the boxes}
+Take any feasible cycle with cost at most $L$ still to be classified. Index from 0. Rotate to make $g_0+g_1$ a least adjacent sum, then reflect to arrange $g_0\le g_1$. Hence $g_2\ge g_0$, $g_{n-1}\ge g_1$, and $n(g_0+g_1)\le2L$. Except at the chosen pair, adjacent sums are at least $1/5$ when $n\ge7$.
+
+For $M=2,4,8,\ldots$, assign $g$ to bin $\min(\lfloor Mg\rfloor,M-1)$. For estimates use the whole closed bin $[a/M,(a+1)/M]$. Subdivision of bin $a$ gives $2a$ and $2a+1$, including at the rightmost endpoint. Fix the first two bin labels $P,Q$ in each branch. The checker requires $P\le Q$, $n(P+Q)\le2ML_+/S$, and the two end comparisons above on the labels. For every other adjacent pair $a,b$ require $a+b+2\ge P+Q$ and, when applicable, $5(a+b+2)\ge M$.
+
+\subt{A one-sided test of feasibility}
+Write $z=x^2$ and $A_z(t)=2(1-\cos(\sqrt z\,t))/z$. The triple test becomes $\sum_{t\in\dist}A_z(t)\ge3A_z(1)$ in normalized units. On $0\le z\le3$, $0\le t\le1.5$, this function increases with $t$ and decreases with $z$, interpreting $A_0(t)=t^2$. This follows from monotonicity of $\sin u/u$ on $(0,\pi)$. For bin labels $(a,b,c)$ use the three right endpoints. If their sum is at least $1.5$, accept the triple without a test. Otherwise retain it when
+\[
+ \text{upper bound on }\sum_{t\in\dist}A_{z_-/S}(t)
+     \ \ge\ 3\,\text{lower bound on } A_{z_+/S}(1).
+ \tag{15}
+\]
+Denote acceptance by $\mathcal A(a,b,c)$. Every feasible triple passes. For the enclosures use
+\[
+ A_z(t)=\sum_{j\ge1}(-1)^{j-1}\frac{2z^{j-1}t^{2j}}{(2j)!}.
+\]
+The ratio between successive term magnitudes is at most $6.75/12$. The C++ implementation brackets by the partial sums through terms 10 and 9, using fixed-point scale $S$ and rounding each product and division outwards. It rounds the distance argument up for the upper table, then takes prefix maxima so acceptance is nondecreasing in each label.
+
+\subt{Closing the cycle}
+Represent the remaining choices by layers $i=2,\ldots,n-2$, with a state $(a,b)$ standing for labels of $g_i,g_{i+1}$. Connect $(t,a)$ to $(a,b)$ when $\mathcal A(t,a,b)$ holds. At the first layer require $\mathcal A(P,Q,a)$ and $\mathcal A(Q,a,b)$. At the last require $\mathcal A(a,b,P)$ and $\mathcal A(b,P,Q)$. Thus the two joins use the very same fixed $P,Q$.
+\pathfigure
+
+\sect{14}{Why the finite search covers the continuum}
+Let $f_i(a,b)$ be the least sum of labels from position 2 through $i+1$ reaching the state, and $r_i(a,b)$ the least from $i$ through $n-1$ going to the end. An impossible path has infinite cost. Initialize $f_2$ and $r_{n-2}$ with $a+b$ where the corresponding join tests hold. Compute
+\begin{align*}
+ f_i(a,b)&=b+\min_{t:\mathcal A(t,a,b)} f_{i-1}(t,a),\\
+ r_i(a,b)&=a+\min_{t:\mathcal A(a,b,t)} r_{i+1}(b,t).
+\end{align*}
+The minimum is over states in the neighboring layer. Because $\mathcal A$ is nondecreasing, admissible predecessors in a sorted list form a suffix. Maintaining its minimum as the last label increases gives the forward scan in \texttt{verify.cpp}. Reversal gives the backward scan. The cost in label units of the cheapest full path through this state is $P+Q+f_i+r_i-a-b$. Discard the state if this exceeds $\lfloor ML_+/S\rfloor$. A real competitor has label sum at most $M\sum g_i\le ML_+/S$, so its path survives.
+
+\subt{The recursion and its invariant}
+Begin with every label zero at $M=1$. For every choice of the first two child labels at scale $2M$, refine all surviving states into their four children, apply the comparisons and path tests, and continue as follows.
+
+\labelword{Empty layer.} The branch contains no competitor. Stop this branch.
+
+\labelword{Local box.} If all surviving bins at every position lie wholly in the $0.01$ box of a \emph{single} verified reference, including its $2/S$ uncertainty, Lemma 7 leaves only that exact minimizer. Stop this branch.
+
+\labelword{Otherwise.} Subdivide again. For $n=13$ at $M=128$ the checker makes two branches covering $g_4\le 0.64$ and $g_4\ge 0.64$, to separate reflected patterns. It keeps bins intersecting the respective closed half intervals.
+
+Inductively, any real competitor follows at least one branch until a justified stop. The proof uses termination on the specified finite input. Hitting the program's resolution limit produces a failure. Bounds rounded in the favorable direction for a hypothetical competitor may retain extra paths, which cannot invalidate an exclusion.
+
+\subt{Result of the check}
+The C++ run terminated on all 37 sizes. The largest $M$ used was 8192. For $n=5,7,8,10,13$ it closed respectively $95,94,773,766,2945$ branches by Lemma 7. At all other sizes every remaining branch became empty. Section 10 already classified the two-small-pair cases. All surviving configurations cost exactly $L$, so no shortening by clipping took place. They attain the proposed scores. This proves Theorem 1 subject to the described finite checks. \boxend
+
+
+\sect{15}{How many choices achieve the maximum?}
+Fix any minimizer in Theorem 1. Count a response by its four distinct indices and signs, ignoring the order of selection and identifying a simultaneous reversal of all four signs. Denote the number of maximizing responses by $N_n$.
+
+\key{Corollary 8.} The numbers in the three infinite families are
+\[
+ N_{3m}=6m\ (m\ge2),\qquad N_{3m+2}=6m-2\ (m\ge3),\qquad
+ N_{3m+1}=6m-7\ (m\ge5).
+\]
+At $n=4,5,7,8,10,13$ they are respectively $4,5,7,10,12,16$.
+
+\textit{Proof.} Project onto the direction of any maximizing sum of length $M$. Every chosen projection must be positive. A negative one could be flipped, and flipping a zero would change the vector while keeping its projection at $M$, giving a longer sum. The four projections must be largest among the $2n$ signed points. A tie across the selection boundary is possible only between identical directions, since exchanging distinct directions would again change the vector while keeping projection $M$.
+
+Thus the signed directions are consecutive up to the freedom to choose indices within coincident runs. Their arc has length less than $\pi$. Its first direction is unique, since two distinct directions cannot each put the other strictly less than a half-circle ahead. This counts each active direction pattern once modulo simultaneous reversal. If $b$ slots in a run of $a$ are used there are $\binom ab$ ways to fill them.
+
+In the infinite families a triple of gaps containing an $X$ can be active only at $00X$ or $X00$. The $X$ must be at the outside and the other distances not crossing it must vanish. Each edge of the axis circle between two triples thus contributes six responses. For $m=2$ count both arcs between the perpendicular axes, which give opposite signs on the single index. A triple next to a double contributes two, and the short edge between two doubles contributes one. The three counts follow by adding the respective contributions.
+
+The regular words give one response per start. In the other exceptional cases the two active patterns of each $0CC$ contribute two each, and those of each $0DAAD$ contribute $1+2+2+1$. The $0Y0$ at $n=5$ contributes one more. \boxend
+
+\callout{\key{Same value, different number of responses.} At $n=11$ and $n=12$ the score is the same. A maximizing response can be chosen in 16 ways in the first case and 24 in the second, in the convention above.}
+
+\mnote{As a separate check we added the four signed Cartesian vectors for each of $51{,}768{,}016$ choices up to simultaneous reversal across the displayed constructions for every $4\le n\le61$. Exactly $3{,}484$ interval results meet the target intervals, matching the predicted counts at every size. This checks the constructions only.}
+
+\sect{16}{Consequences and scope}
+\subt{Asymptotics without the finite search}
+Equation (8) gives a lower bound. For an upper bound start with the optimal $3\lceil n/3\rceil$ vectors of the divisible case and discard at most two indices. Deleting indices cannot increase the score. Thus, for $n\ge6$,
+\[
+ B(3\pi/n)\le C_n\le B(\pi/\lceil n/3\rceil).
+\]
+Since $B(x)=4-3x^2/8+7x^4/512+O(x^6)$, the two ends yield the same limit
+\[
+ \lim_{n\to\infty}n^2(4-C_n)=27\pi^2/8.
+\]
+The analytic result for $n\ge61$ additionally detects the residue of $n$. Define
+\[
+ \alpha_0=0,\qquad\alpha_1=3\sqrt3/2-1,\qquad\alpha_2=1.
+\]
+For $k=n\bmod 3$, the three angle rules give $3\pi/x=n+\alpha_k+O(n^{-2})$, since $y(x)/x=\sqrt3/2+O(x^2)$. Therefore
+\[
+ C_n=4-\frac{27\pi^2}{8(n+\alpha_k)^2}
+        +\frac{567\pi^4}{512(n+\alpha_k)^4}+O(n^{-5}).
+\]
+In particular $C_{3m+2}=C_{3m+3}$ for every $m\ge3$. For $m\ge5$ we have $m<m+\eta<m+1$ in the middle case. Hence $C_{3m}<C_{3m+1}<C_{3m+2}$. The lower-size values in the certificate show that there are no further consecutive equalities.
+
+\subt{What if repetitions are forbidden?}
+The article uses indexed vectors, as suggested by the multiplicities in [1, Theorem 5]. With distinct axes required, perturb an optimal configuration to make all its axes distinct. The score is a maximum of finitely many continuous functions, so the infimum stays $C_n$. By the classification it is attained under this restriction only for $n=4,7$.
+
+If only the oriented vectors are required to be distinct, a double can be realized by two opposite vectors, but a triple cannot. Thus the infimum is attained exactly for $n=4,5,7,8,10,13$. These statements distinguish the conventions without changing the infimal value.
+
+\subt{Extent of the claim}
+The exact classification concerns dimension two and selection of four. Proposition 2 makes a separate strictness statement for general $k\ge4$. It does not give the optimal replacement for larger $k$. Priority has not been established.
+
+
+\sect{17}{Reproduction and references}
+\subt{How to reproduce the finite part}
+From the root of the accompanying package, run \texttt{python certificate/run.py}. This checks the small rational inequalities, the parameter table, the local matrices and the entire interval search. It needs Python 3.10 or later and a C++17 compiler with a signed 128-bit integer type. No external Python packages are used. The option \texttt{-{}-both} additionally requests a Rust compiler, independent parameter regeneration and a second implementation of the search.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Run statistic & C++ & Rust\\ \midrule
+Sizes processed & 37 & 37\\
+Finest subdivision $M$ & 8,192 & 6,144\\
+Branches visited & 167,986 & 174,930\\
+Branches settled by local rigidity & 4,673 & 4,297\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Rust implementation uses $3\cdot2^j$ bins, represents the initial pair again at the end, and scans predecessors in order of path cost. It uses a $0.009$ local radius and splits the fifth coordinate at $0.60$ for $n=13$. The second parameter calculation uses interval enclosures of the defining equations and a contraction test. Both programs rely on the same mathematical reductions.
+
+The optional \texttt{python audit/response\_check.py} checks the Cartesian sums in Section 15. Each coordinate has error at most $1/S_0$ for $S_0=10^{15}$. After adding four vectors the squared length error is at most $(64S_0+32)/S_0^2<65/S_0$. The included CSV tables list the angles, bounds and signed responses. See the package guide for formats and complete logs.
+
+\subt{Sources and verification status}
+{\small
+[1] G. Ambrus and B. González Merino. \href{https://arxiv.org/abs/2012.13164}{\textit{Large signed subset sums}}. \textit{Mathematika} 67 (2021), 579--595. \href{https://doi.org/10.1112/mtk.12091}{DOI 10.1112/mtk.12091}. Our comparison concerns \href{https://arxiv.org/pdf/2012.13164v4\#page=4}{arXiv:2012.13164v4, Theorem 5}, 22 June 2022, and its \href{https://arxiv.org/pdf/2012.13164v4\#page=13}{proof on p.~13}. The authors flag changes from the printed version.
+
+\noindent [2] B. González Merino. \href{https://dam-network.github.io/2025/07/10/signed-subset-sums/}{\textit{Finding signed subset sums of unit vectors of large norm}}. Discrete and Algorithmic Mathematics, 10 July 2025. The planar discussion following Question 1 states the same sharpness condition.
+
+\noindent [3] G. Ambrus and F. Grundbacher. \href{https://arxiv.org/pdf/2502.13752v2\#page=4}{\textit{Large Signed Sums and the Polarization Constant of Convex Bodies}}. arXiv:2502.13752v2, Proposition 1 and references there. The normalization for the all-vector score multiplies the displayed polarization constant by $n$.
+\par}
+{\small\noindent The proofs and checks share an author. Independent review is pending.\par}
+{\small\noindent\edition{Version 1.0.0}\quad\roles{Contributions}\quad
+\licensepage{Creative Commons Attribution 4.0 International}\par}
+\end{document}

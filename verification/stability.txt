@@ -1,0 +1,14 @@
+n=4 active=4 zero=0 min_lambda>0.121320343558 K=[1.414213562373,1.414213562374] candidates=[1, 2, 3, 4]
+n=5 active=3 zero=2 min_lambda>0.160450619775 K=[5.093417684676,5.093417684677] candidates=[4, 5]
+n=7 active=7 zero=0 min_lambda>0.135984840382 K=[5.217872304514,5.217872304515] candidates=[1, 2, 3, 4, 5, 6, 7]
+n=8 active=6 zero=2 min_lambda>0.159222679782 K=[8.422303781739,8.422303781740] candidates=[7, 8]
+n=10 active=8 zero=2 min_lambda>0.194340482264 K=[13.696165654896,13.696165654897] candidates=[9, 10]
+n=13 active=10 zero=3 min_lambda>0.239961189859 K=[21.198519441260,21.198519441261] candidates=[13]
+t=3 sharp angular coefficient=8
+t=4 sharp angular coefficient=36/5
+t=5 sharp angular coefficient=20/3
+t=6 sharp angular coefficient=84/13
+t=7 sharp angular coefficient=44/7
+t=8 sharp angular coefficient=180/29
+Exact path weights and equality directions verified for 3 <= t <= 256
+PASS exceptional interval slopes and path arithmetic

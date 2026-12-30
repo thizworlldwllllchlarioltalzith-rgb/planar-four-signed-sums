@@ -1,0 +1,81 @@
+% A4 book layout. The two versions have parallel numbered sections.
+\ifchinese
+\usepackage{amsmath,amssymb,booktabs,graphicx,geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{lmroman12-regular.otf}[BoldFont=lmroman12-bold.otf,ItalicFont=lmroman12-italic.otf]
+\setmonofont{lmmono12-regular.otf}
+\setCJKmonofont{FandolSong-Regular.otf}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\else
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,booktabs,graphicx}
+\fi
+\usepackage{tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+\geometry{left=24mm,right=24mm,top=23mm,bottom=25mm,footskip=29pt}
+\hypersetup{pdftitle={\papertitle},pdfauthor={ChatGPT (GPT-6.3 Astra, primary AI researcher and writer) and thizworlldwllllchlarioltalzith-rgb (project initiator and publisher)},
+ pdfsubject={Discrete geometry, signed subset sums and equality cases}}
+\pagestyle{plain}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.08}
+\ifchinese
+\setlength{\parindent}{26pt}
+\newcommand{\chnum}[1]{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\or 十一\or 十二\or 十三\or 十四\or 十五\or 十六\or 十七\or 十八\or 十九\or 二十\fi}
+\newcommand{\sect}[2]{\clearpage\pdfbookmark[1]{\chnum{#1}\space #2}{sec#1}\noindent{\fontsize{19}{25}\selectfont\bfseries\chnum{#1}\quad #2\par}\nobreak\vspace{10pt}\ignorespaces}
+\newcommand{\subt}[1]{\par\addvspace{12pt}\noindent{\fontsize{15}{21}\selectfont\bfseries #1\par}\nobreak\vspace{4pt}\ignorespaces}
+\newcommand{\captionline}[2]{\par\noindent\textbf{图 #1}\quad #2\par\addvspace{8pt}}
+\else
+\setlength{\parindent}{1.5em}
+\newcommand{\sect}[2]{\clearpage\pdfbookmark[1]{#1\space #2}{sec#1}\noindent{\fontsize{18}{23}\selectfont\bfseries #1\quad #2\par}\nobreak\vspace{7pt}\noindent\ignorespaces}
+\newcommand{\subt}[1]{\par\addvspace{12pt}\noindent{\fontsize{14}{18}\selectfont\bfseries #1\par}\nobreak\vspace{3pt}\noindent\ignorespaces}
+\newcommand{\captionline}[2]{\par\noindent\textit{Figure #1.}\enspace #2\par}
+\fi
+\newcommand{\setdisplay}{\raggedbottom
+\ifchinese\fontsize{13}{22.5}\selectfont\else\fontsize{12.5}{17.4}\selectfont\fi
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\ifchinese\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{6pt}
+\else\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{5pt}\fi}
+\newcommand{\key}[1]{\textbf{#1}}
+\newcommand{\labelword}[1]{\textbf{#1}}
+\newcommand{\callout}[1]{\par\addvspace{6pt}\noindent #1\par}
+\newcommand{\mnote}[1]{\par\noindent #1\par}
+\colorlet{ink}{black}
+\colorlet{edge}{black!68}
+\colorlet{muted}{black!85}
+\colorlet{light}{black!10}
+\colorlet{paper}{white}
+\colorlet{pine}{black}
+\colorlet{rust}{black}
+\colorlet{darkblue}{black}
+\newcommand{\word}[1]{\mathtt{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sgn}{\varepsilon}
+\newcommand{\tvec}{\mathbf 1}
+\newcommand{\ang}[1]{E(#1)}
+\newcommand{\dist}{\mathcal T}
+\newcommand{\boxend}{\unskip\nobreak\hfill\ensuremath{\square}}
+\newcommand{\lowercasefile}[1]{\texttt{#1}}
+\newcommand{\caseplot}[5]{%
+\begin{scope}[shift={(#1,#2)}]
+ \draw[edge,line width=.65pt] (0,0) circle (1.47);
+ \foreach \a/\k in {#5}{
+ \ifnum\k=1
+  \fill[darkblue] (\a:1.47) circle (.072);
+ \else\ifnum\k=2
+  \fill[pine] (\a:1.47) circle (.17);
+  \node[white,font=\bfseries\fontsize{8pt}{9pt}\selectfont] at (\a:1.47) {2};
+ \else
+  \fill[rust] (\a:1.47) circle (.18);
+  \node[white,font=\bfseries\fontsize{8pt}{9pt}\selectfont] at (\a:1.47) {3};
+ \fi\fi}
+ \node[font=\bfseries\large,ink] at (0,.16) {$n=#3$};
+ \node[font=\small,muted] at (0,-.34) {$#4$};
+\end{scope}}
+
+\newcommand{\project}{\href{https://github.com/thizworlldwllllchlarioltalzith-rgb/planar-four-signed-sums}{thizworlldwllllchlarioltalzith-rgb}}
+\newcommand{\edition}[1]{\href{https://github.com/thizworlldwllllchlarioltalzith-rgb/planar-four-signed-sums/releases/tag/v1.0.0}{#1}}
+\newcommand{\licensepage}[1]{\href{https://creativecommons.org/licenses/by/4.0/}{#1}}
+\newcommand{\roles}[1]{\href{https://github.com/thizworlldwllllchlarioltalzith-rgb/planar-four-signed-sums/blob/v1.0.0/notes/provenance.md}{#1}}

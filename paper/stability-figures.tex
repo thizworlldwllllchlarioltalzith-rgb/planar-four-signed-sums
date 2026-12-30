@@ -1,0 +1,34 @@
+% Black and white line diagrams for both versions of the stability note.
+\newcommand{\splitfigure}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\foreach \x in {0,8}{
+  \draw[thin] (\x-.58,0)--(\x+5.58,0);}
+\foreach \x in {0,2.5,5}{
+  \fill (\x,0) circle (.155);
+  \node[white,font=\footnotesize,inner sep=0pt] at (\x,0){3};
+  \foreach \d in {-.38,0,.38}
+  {\fill (\x+8+\d,0) circle (.056);}}
+\draw[thin] (0,.24)--(0,.4)--(2.5,.4)--(2.5,.24);
+\node[above] at (1.25,.4){$x_0$};
+\draw[thin] (8.38,.24)--(8.38,.4)--(10.12,.4)--(10.12,.24);
+\node[above] at (9.25,.4){$x_0-2d$};
+\draw[thin] (12.62,.21)--(12.62,.4)--(13.38,.4)--(13.38,.21);
+\node[above] at (13,.4){$2d$};
+\node at (2.5,-.56){(a)};
+\node at (10.5,-.56){(b)};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\pathsplit}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thin] (0,0)--(13,0);
+\foreach \x/\k in {0/2,3.25/3,6.5/3,9.75/3,13/2}
+ {\node[circle,draw,fill=white,inner sep=2pt,minimum size=.61cm] at (\x,0){\k};}
+\foreach \x/\k in {1.625/1,4.875/{1/2},8.125/{1/2},11.375/1}
+ {\node[above] at (\x,.015){$\k$};}
+\node at (3.25,-.68){$(3/2,0)$};
+\node at (6.5,-.68){$(1/2,1/2)$};
+\node at (9.75,-.68){$(0,3/2)$};
+\end{tikzpicture}
+\end{center}}

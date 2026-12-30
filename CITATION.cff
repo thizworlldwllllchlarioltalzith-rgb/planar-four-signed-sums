@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "ChatGPT (GPT-6.3 Astra) conducted the research and wrote the manuscripts. thizworlldwllllchlarioltalzith-rgb initiated the project and published the results."
+title: "The largest signed sum of four planar unit vectors"
+authors:
+  - name: "ChatGPT (GPT-6.3 Astra, primary AI researcher and writer)"
+  - name: "thizworlldwllllchlarioltalzith-rgb"
+    website: "https://github.com/thizworlldwllllchlarioltalzith-rgb"
+version: "1.0.0"
+date-released: 2026-12-31
+url: "https://github.com/thizworlldwllllchlarioltalzith-rgb/planar-four-signed-sums/releases/tag/v1.0.0"
+repository-code: "https://github.com/thizworlldwllllchlarioltalzith-rgb/planar-four-signed-sums"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  A proposed formula for the minimum, over n planar unit vectors, of the
+  largest norm obtained by signing and summing four distinct indices.
+  The main manuscript classifies the minimizers for all n at least four,
+  using an interval calculation in 37 cases. A companion derives first-order
+  stability for an angular gap distance under this classification.
+  ChatGPT (GPT-6.3 Astra) carried out the research in OpenAI Codex.
+  Both papers await independent review. See LICENSE.md for license scope.
+keywords:
+  - discrete geometry
+  - signed subset sums
+  - unit vectors
+  - stability
+  - interval arithmetic
