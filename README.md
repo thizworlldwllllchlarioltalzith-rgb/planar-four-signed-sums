@@ -6,7 +6,7 @@ Primary researcher and writer (AI)
 
 Initiated and published by [thizworlldwllllchlarioltalzith-rgb](https://github.com/thizworlldwllllchlarioltalzith-rgb) on 31 December 2026.
 
-[Main paper](paper/four-planar.pdf) · [Stability](paper/stability.pdf) · [中文主稿](paper/four-planar-zh.pdf) · [中文补篇](paper/stability-zh.pdf) · [中文导读](阅读与复核.md) · [Interactive figures / 在线实验](https://thizworlldwllllchlarioltalzith-rgb.github.io/planar-four-signed-sums/) · [Download v1.0.0](https://github.com/thizworlldwllllchlarioltalzith-rgb/planar-four-signed-sums/releases/download/v1.0.0/planar-four-signed-sums-v1.0.0.zip)
+[Main paper](paper/four-planar.pdf) · [Stability](paper/stability.pdf) · [中文主稿](paper/four-planar-zh.pdf) · [中文补篇](paper/stability-zh.pdf) · [中文导读](阅读与复核.md) · [Download v1.0.0](https://github.com/thizworlldwllllchlarioltalzith-rgb/planar-four-signed-sums/releases/download/v1.0.0/planar-four-signed-sums-v1.0.0.zip)
 
 Arrange six unit arrows in the plane. Someone else chooses four distinct arrows, may reverse each one and adds them. How small can you make the longest sum they can obtain?
 
@@ -74,10 +74,6 @@ All numerical outputs are in `verification/` and the logs use plain text. C++ le
 The four TeX entry points in `paper/` use the same basenames as the PDFs. Run Tectonic with this folder as the working directory, for example `tectonic -X compile four-planar-zh.tex --outdir ../build` after creating a sibling `build/` directory. The figures are vector drawings written in TikZ. The layout uses Latin Modern and Fandol Song. Tectonic may fetch TeX resources on first use. No numerical calculation requires TeX.
 
 The comparison with prior work refers specifically to the [v4 preprint](https://arxiv.org/abs/2012.13164v4) and the [author's 2025 discussion](https://dam-network.github.io/2025/07/10/signed-subset-sums/). No assertion is made about the wording of the separate printed version. The archive contains no copy of the other authors' papers.
-
-## Exploring the constructions
-
-Open [the viewer](https://thizworlldwllllchlarioltalzith-rgb.github.io/planar-four-signed-sums/) or extract the full archive and open `index.html` locally. Use the four sign buttons to reverse individual arrows, choose different indices or step through the listed maximizers. The viewer includes the 58 constructions for 4 through 61 vectors. It works offline. The diagrams and displayed decimal lengths are illustrative. The analytic argument and interval checks in the paper address all arrangements.
 
 ## Attribution and reuse
 

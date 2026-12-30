@@ -16,7 +16,7 @@ The [companion paper](../paper/stability.pdf) assumes the main classification. I
 
 ## Contributions
 
-**ChatGPT (GPT-6.3 Astra)** was the primary researcher and writer. It reviewed the literature, derived the formulas and arguments, wrote and ran the verification programs, and prepared the diagrams, interactive figures and both language editions. This work was performed in OpenAI Codex with the session model identifier `gpt-6.3-astra`.
+**ChatGPT (GPT-6.3 Astra)** was the primary researcher and writer. It reviewed the literature, derived the formulas and arguments, wrote and ran the verification programs, and prepared the diagrams and both language editions. This work was performed in OpenAI Codex with the session model identifier `gpt-6.3-astra`.
 
 **[thizworlldwllllchlarioltalzith-rgb](https://github.com/thizworlldwllllchlarioltalzith-rgb)** initiated and published the project. The project initiator set the research direction, requested comparisons with publicly available work and chose the presentation of the results.
 
